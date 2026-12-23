@@ -1,0 +1,544 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private sender settings, brand details, and social handles owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "maxLength": 120 },
+        "emailSignature": { "type": "string", "maxLength": 600 },
+        "bookingUrl": { "type": "string", "maxLength": 300 },
+        "valuePitch": { "type": "string", "maxLength": 1000 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "senderName", "companyName", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "An outbound cold email acquisition campaign owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "targetIndustry": { "type": "string", "maxLength": 120 },
+        "targetRole": { "type": "string", "maxLength": 120 },
+        "targetRegion": { "type": "string", "maxLength": 120 },
+        "companySize": { "type": "string", "maxLength": 60 },
+        "valueProp": { "type": "string", "maxLength": 1500 },
+        "ctaGoal": { "type": "string", "maxLength": 240 },
+        "tone": { "type": "string", "enum": ["direct", "consultative", "warm", "executive"] },
+        "status": { "type": "string", "enum": ["active", "paused", "archived"] },
+        "step1Subject": { "type": "string", "maxLength": 200 },
+        "step1Body": { "type": "string", "maxLength": 3000 },
+        "step2Subject": { "type": "string", "maxLength": 200 },
+        "step2Body": { "type": "string", "maxLength": 3000 },
+        "step3Subject": { "type": "string", "maxLength": 200 },
+        "step3Body": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "targetIndustry", "targetRole", "valueProp", "tone", "status", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "A prospected B2B contact, buyer-intent lead, or social post opportunity owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "firstName": { "type": "string", "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 200 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "website": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "maxLength": 140 },
+        "industry": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "companySize": { "type": "string", "maxLength": 60 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "triggerNote": { "type": "string", "maxLength": 1000 },
+        "researchSummary": { "type": "string", "maxLength": 2500 },
+        "sourceUrl": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["new", "qualified", "contacted", "replied", "converted", "unsubscribed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "company", "status", "createdAt", "updatedAt"]
+    },
+    "EmailDraft": {
+      "title": "EmailDraft",
+      "description": "An AI-personalized cold email draft, sent record, or reply log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leadId": { "type": "string", "maxLength": 128 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "stepNumber": { "type": "integer" },
+        "toEmail": { "type": "string", "maxLength": 200 },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "openingHook": { "type": "string", "maxLength": 600 },
+        "tone": { "type": "string", "enum": ["direct", "consultative", "warm", "executive"] },
+        "status": { "type": "string", "enum": ["draft", "sent", "replied", "bounced"] },
+        "replyNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "toName", "company", "subject", "body", "stepNumber", "tone", "status", "createdAt", "updatedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "A scheduled social media post with flyer design copy and publishing metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["instagram", "linkedin", "facebook", "x", "tiktok", "youtube"] },
+        "serviceTag": { "type": "string", "maxLength": 120 },
+        "contentPillar": { "type": "string", "maxLength": 120 },
+        "scheduledFor": { "type": "string", "maxLength": 40 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 3500 },
+        "hashtags": { "type": "string", "maxLength": 500 },
+        "flyerHeadline": { "type": "string", "maxLength": 140 },
+        "flyerSubheadline": { "type": "string", "maxLength": 240 },
+        "flyerPoint1": { "type": "string", "maxLength": 160 },
+        "flyerPoint2": { "type": "string", "maxLength": 160 },
+        "flyerPoint3": { "type": "string", "maxLength": 160 },
+        "flyerCta": { "type": "string", "maxLength": 80 },
+        "flyerTheme": { "type": "string", "enum": ["ruffneck_navy", "clean_cobalt", "editorial_light", "obsidian_gold", "forest_pro"] },
+        "flyerAspect": { "type": "string", "enum": ["square", "portrait", "landscape", "story"] },
+        "status": { "type": "string", "enum": ["scheduled", "ready", "posted", "archived"] },
+        "publishedUrl": { "type": "string", "maxLength": 400 },
+        "publishedVia": { "type": "string", "maxLength": 80 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "publishError": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "platform", "scheduledFor", "caption", "flyerHeadline", "flyerTheme", "flyerAspect", "status", "createdAt", "updatedAt"]
+    },
+    "GrowthAsset": {
+      "title": "GrowthAsset",
+      "description": "A saved Paid Ad campaign, SEO page pack, or AEO (Answer Engine Optimization) asset owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assetType": { "type": "string", "enum": ["ads", "seo", "aeo"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "serviceFocus": { "type": "string", "maxLength": 140 },
+        "channel": { "type": "string", "maxLength": 80 },
+        "targetMarket": { "type": "string", "maxLength": 140 },
+        "contentJson": { "type": "string", "maxLength": 24000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "assetType", "title", "contentJson", "createdAt", "updatedAt"]
+    },
+    "Ebook": {
+      "title": "Ebook",
+      "description": "A commercial digital product / eBook project owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 260 },
+        "author": { "type": "string", "maxLength": 140 },
+        "brandName": { "type": "string", "maxLength": 140 },
+        "audience": { "type": "string", "maxLength": 260 },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "salesCopy": { "type": "string", "maxLength": 4000 },
+        "coverTheme": { "type": "string", "enum": ["ruffneck_navy", "clean_cobalt", "editorial_light", "obsidian_gold", "forest_pro"] },
+        "chapterCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["outline", "writing", "complete"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "author", "coverTheme", "chapterCount", "status", "createdAt", "updatedAt"]
+    },
+    "EbookChapter": {
+      "title": "EbookChapter",
+      "description": "A chapter document inside an eBook subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterNumber": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 16000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "chapterNumber", "title", "content", "updatedAt"]
+    },
+    "BiReport": {
+      "title": "BiReport",
+      "description": "Saved Data Science and Business Intelligence dashboard snapshots, anomalies, and forecasts.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "sourceFileName": { "type": "string", "maxLength": 160 },
+        "totalRows": { "type": "integer" },
+        "insightsJson": { "type": "string", "maxLength": 24000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "totalRows", "insightsJson", "createdAt", "updatedAt"]
+    },
+    "BrandAsset": {
+      "title": "BrandAsset",
+      "description": "Central Brand Kit and creative library entries (colors, fonts, logo URLs, CTAs, taglines, testimonials).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["color", "font", "logo_url", "cta", "tagline", "testimonial"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "value": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "label", "value", "createdAt", "updatedAt"]
+    },
+    "ClientProject": {
+      "title": "ClientProject",
+      "description": "Client Portal engagements, deliverables, approval state, and feedback notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "clientEmail": { "type": "string", "maxLength": 200 },
+        "serviceType": { "type": "string", "maxLength": 120 },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "deliverableUrl": { "type": "string", "maxLength": 400 },
+        "feedbackNote": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["brief", "in_progress", "review", "approved", "delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "clientName", "status", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Workspace team roster and role-based approval settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "analyst", "creative", "sales", "viewer"] },
+        "approvalRequired": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["invited", "active", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "email", "role", "approvalRequired", "status", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Append-only workspace audit log recording key commercial actions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "resourceType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "resourceType", "summary", "createdAt"]
+    },
+    "AirtimeToCashOrder": {
+      "title": "AirtimeToCashOrder",
+      "description": "Recharge card / airtime-to-cash exchange order with server-calculated fee cut-off and masked voucher references.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "network": { "type": "string", "enum": ["mtn", "airtel", "glo", "9mobile"] },
+        "exchangeMethod": { "type": "string", "enum": ["recharge_pin", "airtime_transfer"] },
+        "amountNgn": { "type": "integer" },
+        "feePercent": { "type": "number" },
+        "feeAmountNgn": { "type": "integer" },
+        "payoutAmountNgn": { "type": "integer" },
+        "tierLabel": { "type": "string", "maxLength": 40 },
+        "maskedPins": { "type": "string", "maxLength": 400 },
+        "senderPhone": { "type": "string", "maxLength": 25 },
+        "bankCode": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "accountNumber": { "type": "string", "pattern": "^[0-9]{10}$" },
+        "accountName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "status": { "type": "string", "enum": ["pending", "verifying", "paid", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "refCode", "network", "exchangeMethod", "amountNgn",
+        "feePercent", "feeAmountNgn", "payoutAmountNgn", "bankCode",
+        "bankName", "accountNumber", "accountName", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "DataOrder": {
+      "title": "DataOrder",
+      "description": "Nigerian mobile data bundle purchase order for MTN, Airtel, Glo, or 9mobile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "network": { "type": "string", "enum": ["mtn", "airtel", "glo", "9mobile"] },
+        "planId": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "planName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "dataSize": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "validity": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "priceNgn": { "type": "integer" },
+        "recipientPhone": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "paymentMethod": { "type": "string", "enum": ["paystack", "whatsapp", "wallet"] },
+        "providerRef": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending_payment", "processing", "delivered", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "refCode", "network", "planId", "planName", "dataSize",
+        "validity", "priceNgn", "recipientPhone", "paymentMethod", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Client service booking or quote request for any RuffNeck Entertainment service flyer or package.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "serviceId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "serviceTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "clientPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "clientEmail": { "type": "string", "maxLength": 200 },
+        "deliveryMode": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "quoted", "in_progress", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "refCode", "serviceId", "serviceTitle",
+        "clientName", "clientPhone", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "MarketInsight": {
+      "title": "MarketInsight",
+      "description": "Captured demand signal or problem from websites, search engines, social posts, comments, carousels, audio, or video mapped to a RuffNeck service or product.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "problemSummary": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "quoteSnippet": { "type": "string", "maxLength": 400 },
+        "setting": { "type": "string", "enum": ["Rural", "Local", "Suburban", "Urban"] },
+        "audienceType": { "type": "string", "enum": ["Individuals", "Groups & Cooperatives", "Organizations & NGOs", "Businesses & SMEs"] },
+        "sourceChannel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "mediaType": { "type": "string", "enum": ["Website / Article", "Search Query", "Social Post / Comment", "Carousel / Thread", "Audio / Podcast", "Video / Reel"] },
+        "sourceUrl": { "type": "string", "maxLength": 400 },
+        "location": { "type": "string", "maxLength": 100 },
+        "urgency": { "type": "string", "enum": ["Critical", "High", "Emerging"] },
+        "productOrServiceIdea": { "type": "string", "maxLength": 450 },
+        "matchedOffering": { "type": "string", "maxLength": 120 },
+        "actionPlan": { "type": "string", "maxLength": 600 },
+        "suggestedOutreach": { "type": "string", "maxLength": 500 },
+        "priceEstimate": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["new", "planned", "building", "launched", "resolved"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "title", "problemSummary", "setting", "audienceType",
+        "sourceChannel", "mediaType", "urgency", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "PlatformItem": {
+      "title": "PlatformItem",
+      "description": "Native in-app record powering built-in Exchange, Connect, Social Hub, LMS, CALLORIA, Kano Run, and Kano Keke modules.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platformId": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "itemType": { "type": "string", "enum": ["listing", "contact", "post", "course", "sim_score", "game_score"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "metricValue": { "type": "number" },
+        "dataJson": { "type": "string", "maxLength": 16000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "platformId", "itemType", "title", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "EssentialOrder": {
+      "title": "EssentialOrder",
+      "description": "Order for any of the 12 Nigerian everyday essential services (electricity, cable TV, airtime VTU, exam e-PINs, broadband, betting, bulk SMS, CAC/TIN, NIN/BVN assist, gift/USD cards, travel/cargo, POS/school fees/solar).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "refCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "electricity", "cable_tv", "airtime", "exam_pins", "internet", "betting",
+            "bulk_sms", "cac_tax", "identity", "gift_cards", "travel_logistics", "bills_agency"
+          ]
+        },
+        "providerId": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "planId": { "type": "string", "maxLength": 80 },
+        "planName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerRef": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "recipientPhone": { "type": "string", "maxLength": 25 },
+        "amountNgn": { "type": "integer" },
+        "feeOrDiscountNgn": { "type": "integer" },
+        "totalNgn": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["paystack", "whatsapp", "wallet"] },
+        "providerRef": { "type": "string", "maxLength": 120 },
+        "tokenCode": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending_payment", "processing", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "refCode", "category", "providerId", "providerName", "planName",
+        "customerRef", "amountNgn", "feeOrDiscountNgn", "totalNgn", "paymentMethod",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "ProDocument": {
+      "title": "ProDocument",
+      "description": "Saved commercial document generated in any of the 12 Pro Docs & Career Studios (ATS CV, Cover Letter, LinkedIn A-Z, Business Plan, Pitch Deck, Grant Proposal, Client Proposal, SOP, Company Profile, Contract/NDA, Marketing Playbook, Interview & Bio).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studioId": {
+          "type": "string",
+          "enum": [
+            "ats_cv", "cover_letter", "linkedin_az", "business_plan", "pitch_deck",
+            "grant_proposal", "project_proposal", "sop_manual", "company_profile",
+            "contract_nda", "marketing_playbook", "interview_bio"
+          ]
+        },
+        "templateId": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 260 },
+        "scoreLabel": { "type": "string", "maxLength": 60 },
+        "scoreValue": { "type": "integer" },
+        "region": { "type": "string", "maxLength": 100 },
+        "currency": { "type": "string", "maxLength": 20 },
+        "contentJson": { "type": "string", "maxLength": 24000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "studioId", "templateId", "title", "scoreLabel",
+        "scoreValue", "contentJson", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private sender settings, brand details, and contact metadata."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Outbound cold email acquisition campaigns scoped to ownerId."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Prospected B2B leads and buyer-intent social leads scoped to ownerId."
+    },
+    "/emails/{emailId}": {
+      "schema": { "$ref": "#/entities/EmailDraft" },
+      "description": "Personalized cold email drafts, sent records, and reply logs scoped to ownerId."
+    },
+    "/socialPosts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Scheduled social media posts with flyer blueprints and auto-publish metadata scoped to ownerId."
+    },
+    "/growthAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/GrowthAsset" },
+      "description": "Saved Paid Ads, SEO, and AEO content assets scoped to ownerId."
+    },
+    "/ebooks/{ebookId}": {
+      "schema": { "$ref": "#/entities/Ebook" },
+      "description": "Commercial eBook digital products scoped to ownerId."
+    },
+    "/ebooks/{ebookId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/EbookChapter" },
+      "description": "Individual chapters stored in a subcollection under each eBook."
+    },
+    "/biReports/{reportId}": {
+      "schema": { "$ref": "#/entities/BiReport" },
+      "description": "Saved Data Science and Business Intelligence reports scoped to ownerId."
+    },
+    "/brandAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/BrandAsset" },
+      "description": "Reusable Brand Kit and creative library entries scoped to ownerId."
+    },
+    "/clientProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/ClientProject" },
+      "description": "Client Portal engagements and approval status scoped to ownerId."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Workspace team members and role policies scoped to ownerId."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Append-only workspace activity audit logs scoped to ownerId."
+    },
+    "/airtimeToCashOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/AirtimeToCashOrder" },
+      "description": "Recharge card / airtime-to-cash exchange requests scoped to ownerId."
+    },
+    "/dataOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/DataOrder" },
+      "description": "Nigerian network data purchase orders scoped to ownerId."
+    },
+    "/serviceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Client service bookings and package requests scoped to ownerId."
+    },
+    "/marketInsights/{insightId}": {
+      "schema": { "$ref": "#/entities/MarketInsight" },
+      "description": "Omnichannel market demand insights across rural, local, suburban, and urban segments scoped to ownerId."
+    },
+    "/platformItems/{itemId}": {
+      "schema": { "$ref": "#/entities/PlatformItem" },
+      "description": "Native in-app records powering built-in RuffNeck platform modules scoped to ownerId."
+    },
+    "/essentialOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/EssentialOrder" },
+      "description": "Orders for the 12 everyday Nigerian essential services scoped to ownerId."
+    },
+    "/proDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/ProDocument" },
+      "description": "Saved commercial documents across the 12 Pro Docs & Career Studios scoped to ownerId."
+    }
+  }
+}

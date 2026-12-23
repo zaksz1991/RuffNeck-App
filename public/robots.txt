@@ -1,0 +1,35 @@
+# Search Engines
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Answer Engine Crawlers (AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Discovery Feeds
+Sitemap: https://ruffneck-entertainment.vercel.app/sitemap.xml
+Sitemap: https://ais-pre-zhycsxb6lnwec6hsmesqdu-1056044969834.europe-west2.run.app/sitemap.xml

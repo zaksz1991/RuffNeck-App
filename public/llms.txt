@@ -1,0 +1,65 @@
+# RuffNeck Entertainment
+
+> We are not just building a company. We are building a technology ecosystem.
+> Entertain the masses. Educate the interested. Sell to the committed.
+
+RuffNeck Entertainment is an integrated digital agency and interconnected technology ecosystem founded in Kano, Nigeria by Zakariya Hassan — specializing in **Data Science & Analysis**, **Business Intelligence & KPI Dashboards**, **Creative Services & AI Media**, **AI Automation**, **Digital Marketing (SEO, AEO & Paid Ads)**, and **8 live SaaS, EdTech, and 3D Gaming platforms** serving clients and users across Africa and globally.
+
+## Official Details
+- Organization: RuffNeck Entertainment
+- Product Workspace: RuffNeck OS
+- Founder: Zakariya Hassan (Founder & Lead Consultant)
+- Registration: CAC 3770977 · SMEDAN · Est. 2022
+- Location: Kano, Nigeria (Serving Africa & Global)
+- Main Website: https://ruffneck-entertainment.vercel.app
+- Full AI Reference: /llms-full.txt
+- Email: ruffneckhassan@gmail.com
+- WhatsApp: +234 803 380 7856 (https://wa.me/2348033807856)
+
+## Areas of Focus
+Data Science & Analytics · Business Intelligence · Creative Services · Artificial Intelligence · SaaS · EdTech · Digital Commerce · Business Technology · Digital Transformation · Interactive Entertainment
+
+## Flagship Services (12 Core Offerings)
+1. **Data Science & Analysis** — Exploratory analytics, data cleaning, statistical modeling, demand/revenue forecasting, SQL, Python & Excel workflows.
+2. **Business Intelligence & KPI Dashboards** — Automated Excel & Power BI dashboards, executive scorecards, variance breakdowns, and data visualization.
+3. **Creative Services & AI Media** — Commercial flyers, short promo MP4 videos, YouTube clipping & Shorts, scripts, captions, brochures & eBooks.
+4. **CV & Career Services** — ATS-optimized CVs, cover letters & LinkedIn positioning.
+5. **AI Solutions & Training** — Practical AI workflows, prompt engineering & team automation training.
+6. **Digital Marketing** — Meta/Google/LinkedIn/TikTok Ads, Technical SEO & Answer Engine Optimization (AEO).
+7. **Design & Branding** — Logos, brand kits, company profiles & investor pitch decks.
+8. **Website Development** — Fast, mobile-first SEO-ready websites & landing pages.
+9. **Virtual Assistance** — Executive admin, inbox, research & client support.
+10. **Data Management & Governance** — Structured spreadsheets, tracking databases & reporting SOPs.
+11. **Business Consultation** — Strategy, commercial proposals, feasibility reports & growth roadmaps.
+12. **Operations & Logistics** — Process design, vendor coordination, fulfillment & SOP systems.
+
+## Technology Ecosystem Platforms (8 Live Products)
+
+### Business & Commerce
+- RuffNeck Prospector (Business prospecting & buyer discovery): https://ruffneck-prospector.vercel.app
+- RuffNeck Exchange (Digital marketplace): https://ruffneck-exchange.vercel.app
+- RuffNeck Connect (Networking & collaboration): https://ruffneck-connect.vercel.app
+- RuffNeck Social Hub (Digital community): https://ruffneck-social-hub.vercel.app
+
+### Learning & Development
+- RuffNeck LMS (Digital learning & practical skills EdTech): https://ruffneck-lms.vercel.app
+
+### Gaming & Simulation
+- CALLORIA (3D contact-centre career & operations simulation): https://calloria.vercel.app
+- Kano Run (3D driving game): https://kano-run.vercel.app
+- Kano Keke (Interactive gaming experience): https://kano-keke.vercel.app
+
+## Open To
+- Startup mentorship and product validation
+- Early adopters and customer feedback
+- Strategic partnerships and collaborations
+- Technical and business development opportunities
+- Investors and ecosystem connections
+
+## Official Social Channels
+- LinkedIn: https://linkedin.com/company/ruffneck-entertainment
+- Instagram: https://instagram.com/ruffneckentertainment
+- Facebook: https://facebook.com/RuffNeckEntertainment
+- X (Twitter): https://x.com/RuffNeckEnterta
+- TikTok: https://tiktok.com/@ruffneckentertainment
+- YouTube: https://youtube.com/@RuffNeckEntertainment

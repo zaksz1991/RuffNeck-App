@@ -1,0 +1,6 @@
+{
+  "name": "RuffNeck Entertainment App",
+  "description": "Official RuffNeck Entertainment ecosystem app: services & flyers hub, omnichannel market needs radar, Nigerian airtime-to-cash & data top-up, AI media & office studios, and 8 built-in platforms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
